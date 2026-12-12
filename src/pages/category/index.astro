@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPosts, categoryGroups } from '../../lib/posts';
+const groups = categoryGroups(await allPosts()).sort((a, b) => a.slug.localeCompare(b.slug, 'ko'));
+---
+<Base title="카테고리">
+  <h1>카테고리</h1>
+  <ul class="post-list">{groups.map((g) => (
+    <li style={`padding-left:${(g.slug.split('/').length - 1) * 20}px`}><a href={`/category/${g.slug}/`}>{g.name}</a> <span class="meta">{g.posts.length}</span></li>
+  ))}</ul>
+</Base>

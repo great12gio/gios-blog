@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPosts, postPath, fmtDate, catPath, catName, tagSlug } from '../lib/posts';
+import { render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((p) => ({ params: { path: postPath(p).replace(/^\/|\/$/g, '') }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.title} description={d.description} image={d.cover} type="article">
+  <article>
+    <h1>{d.title}</h1>
+    <div class="meta">
+      {fmtDate(d.date)}
+      {d.categories.map((c) => <> · <a href={`/category/${catPath(c)}/`}>{catName(catPath(c))}</a></>)}
+    </div>
+    <Content />
+    {d.tags.length > 0 && (
+      <div class="terms meta">태그: {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tag/${tagSlug(t)}/`}>{t}</a></>)}</div>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,13 @@
+{
+  "name": "run-gios-blog-astro",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/run",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/wp-content/*", "/wp-includes/*", "/shoes/*"]
+  },
+  "vars": { "ARCHIVE_ORIGIN": "https://run-gios-blog.pages.dev" }
+}

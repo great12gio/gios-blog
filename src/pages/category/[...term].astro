@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts, categoryGroups, paginate, PAGE_SIZE } from '../../lib/posts';
+export async function getStaticPaths() {
+  return categoryGroups(await allPosts()).flatMap((t) => {
+    const pages = Math.ceil(t.posts.length / PAGE_SIZE);
+    return Array.from({ length: pages }, (_, i) => ({
+      params: { term: i === 0 ? t.slug : `${t.slug}/page/${i + 1}` },
+      props: { term: t, page: i + 1 },
+    }));
+  });
+}
+const { term, page } = Astro.props;
+const { items, total } = paginate(term.posts, page);
+---
+<Base title={page > 1 ? `${term.name} - ${page} 페이지` : term.name}>
+  <h1>{term.name}</h1>
+  <PostList posts={items} page={page} total={total} base={`/category/${term.slug}/`} />
+</Base>

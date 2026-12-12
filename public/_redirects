@@ -1,0 +1,7 @@
+# 공통: 워드프레스 시절 주소 호환 (사이트별 규칙은 content/<site>/_redirects 가 뒤에 붙음)
+/feed/  /feed.xml  301
+/feed   /feed.xml  301
+/sitemap_index.xml  /sitemap-index.xml  301
+/category/미-분류/  /  301
+/category/uncategorized/  /  301
+/:y/:m/:d/:id/embed/  /:y/:m/:d/:id/  301

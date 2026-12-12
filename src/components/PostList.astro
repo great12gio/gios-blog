@@ -1,0 +1,19 @@
+---
+import { postPath, fmtDate, type Post } from '../lib/posts';
+interface Props { posts: Post[]; page: number; total: number; base: string }
+const { posts, page, total, base } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <a href={postPath(p)}>{p.data.title}</a>
+      <div class="meta">{fmtDate(p.data.date)}</div>
+    </li>
+  ))}
+</ul>
+<nav class="pager">
+  <span>{page > 1 && <a href={href(page - 1)}>← 최신 글</a>}</span>
+  <span class="meta">{page} / {total}</span>
+  <span>{page < total && <a href={href(page + 1)}>이전 글 →</a>}</span>
+</nav>

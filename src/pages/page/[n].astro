@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts, paginate, PAGE_SIZE } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const total = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({ params: { n: String(i + 2) } }));
+}
+const { items, page, total } = paginate(await allPosts(), Number(Astro.params.n));
+---
+<Base title={`${page} 페이지`}><PostList posts={items} page={page} total={total} base="/" /></Base>

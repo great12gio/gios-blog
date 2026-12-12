@@ -1,0 +1,26 @@
+:root { --fg:#1d1d1f; --muted:#6e6e73; --bg:#fff; --line:#e5e5ea; --accent:#0a66c2; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f2f2f7; --muted:#a1a1a6; --bg:#111113; --line:#2c2c2e; --accent:#5ea8ff; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font: 17px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere; }
+main, .site-header, .site-footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.site-header { display:flex; justify-content:space-between; align-items:center; padding-top:28px; padding-bottom:28px; border-bottom:1px solid var(--line); margin-bottom:32px; }
+.site-title { font-weight:700; font-size:20px; color:var(--fg); text-decoration:none; }
+.site-header nav a { margin-left:16px; color:var(--muted); text-decoration:none; font-size:15px; }
+.site-footer { color:var(--muted); font-size:14px; padding-top:48px; padding-bottom:48px; }
+a { color: var(--accent); }
+.post-list { list-style:none; padding:0; margin:0; }
+.post-list li { padding:18px 0; border-bottom:1px solid var(--line); }
+.post-list a { color:var(--fg); text-decoration:none; font-weight:600; font-size:19px; }
+.meta { color:var(--muted); font-size:14px; }
+.meta a { color:var(--muted); }
+article h1 { font-size:30px; line-height:1.35; margin:0 0 8px; }
+article img, article video, article iframe { max-width:100%; height:auto; border-radius:6px; }
+article iframe[src*="youtube"] { aspect-ratio:16/9; width:100%; height:auto; }
+article pre { overflow-x:auto; padding:14px; background:color-mix(in srgb, var(--fg) 6%, transparent); border-radius:6px; font-size:14px; line-height:1.5; }
+article table { border-collapse:collapse; display:block; overflow-x:auto; }
+article td, article th { border:1px solid var(--line); padding:6px 10px; }
+article blockquote { margin:0; padding-left:16px; border-left:3px solid var(--line); color:var(--muted); }
+.pager { display:flex; justify-content:space-between; margin:32px 0; }
+.terms { margin-top:40px; }

@@ -1,0 +1,35 @@
+---
+import { SITE } from '../../sites.mjs';
+import '../styles.css';
+interface Props { title?: string; description?: string; image?: string; type?: string }
+const { title, description = SITE.description, image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title ?? SITE.title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={SITE.title} />
+  <meta property="og:locale" content="ko_KR" />
+  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/feed.xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">{SITE.title}</a>
+    <nav><a href="/category/">카테고리</a><a href="/feed.xml">RSS</a></nav>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">© {SITE.title}</footer>
+</body>
+</html>
