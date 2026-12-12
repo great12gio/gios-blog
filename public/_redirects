@@ -2,6 +2,7 @@
 /feed/  /feed.xml  301
 /feed   /feed.xml  301
 /sitemap_index.xml  /sitemap-index.xml  301
-/category/미-분류/  /  301
+/category/%EB%AF%B8-%EB%B6%84%EB%A5%98/  /  301
 /category/uncategorized/  /  301
 /:y/:m/:d/:id/embed/  /:y/:m/:d/:id/  301
+/%EC%98%88%EC%A0%9C-%ED%8E%98%EC%9D%B4%EC%A7%80/  /  301
