@@ -9,5 +9,7 @@
     "html_handling": "force-trailing-slash",
     "run_worker_first": ["/wp-content/*", "/wp-includes/*"]
   },
-  "vars": { "ARCHIVE_ORIGIN": "https://tech-gios-blog.pages.dev" }
+  "vars": { "ARCHIVE_ORIGIN": "https://tech-gios-blog.pages.dev" },
+  // PR 미리보기(wrangler preview)용. 미리보기는 위 설정을 상속하지 않아 vars를 다시 적어둠
+  "previews": { "vars": { "ARCHIVE_ORIGIN": "https://tech-gios-blog.pages.dev" } }
 }
