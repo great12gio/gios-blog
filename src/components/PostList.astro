@@ -1,14 +1,24 @@
 ---
-import { postPath, fmtDate, type Post } from '../lib/posts';
+import { SITE } from '../../sites.mjs';
+import { postPath, fmtDate, catPath, catName, type Post } from '../lib/posts';
 interface Props { posts: Post[]; page: number; total: number; base: string }
 const { posts, page, total, base } = Astro.props;
 const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+const iso = (d: Date) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 ---
-<ul class="post-list">
+<ul class:list={['post-list', { cards: SITE.cards }]}>
   {posts.map((p) => (
     <li>
-      <a href={postPath(p)}>{p.data.title}</a>
-      <div class="meta">{fmtDate(p.data.date)}</div>
+      <a class="item" href={postPath(p)}>
+        {SITE.cards && (p.data.cover ? <img class="thumb" src={p.data.cover} alt="" loading="lazy" decoding="async" /> : <div class="thumb empty" />)}
+        <div class="text">
+          {SITE.theme === 'tech' && <time class="date">{iso(p.data.date)}</time>}
+          <span class="title">{p.data.title}</span>
+          {SITE.theme !== 'tech' && (
+            <span class="meta">{fmtDate(p.data.date)}{p.data.categories[0] && <> · {catName(catPath(p.data.categories[0]))}</>}</span>
+          )}
+        </div>
+      </a>
     </li>
   ))}
 </ul>

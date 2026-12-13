@@ -1,0 +1,53 @@
+---
+// run 전용: shoes.gios.blog 에서 옮겨온 러닝화 리뷰(보관본, /shoes/...) 목록
+import fs from 'node:fs';
+import Base from '../../../layouts/Base.astro';
+import { SITE_KEY } from '../../../../sites.mjs';
+export function getStaticPaths() {
+  return SITE_KEY === 'run' ? [{ params: { p: undefined } }] : [];
+}
+type Shoe = { id: number; title: string; date: string; path: string; cover?: string; cats: string[] };
+const shoes: Shoe[] = JSON.parse(fs.readFileSync('./content/run/shoes.json', 'utf8'));
+const GROUPS: Record<string, string[]> = {
+  종류: ['로드러닝화', '트레일러닝화', '카본플레이트', '초경량', '미니멀리스트', '러닝화 가이드'],
+  브랜드: ['나이키', '아디다스', '아식스', '뉴발란스', '써코니', '미즈노', '호카', '브룩스', '살로몬', '데카트론', '비브람', '데상트', '월드런'],
+  쿠션: ['푹신함', '적당함', '단단함'],
+  드롭: ['4mm이하', '5-8mm', '9-12mm'],
+};
+const count = (c: string) => shoes.filter((s) => s.cats.includes(c)).length;
+---
+<Base title="러닝화 리뷰" description="러닝화 리뷰 모음 (예전 ShoeLog)">
+  <h1>러닝화 리뷰 <span class="meta">{shoes.length}개</span></h1>
+  <p class="meta">예전 shoes.gios.blog(ShoeLog)의 리뷰를 그대로 보관한 글들이에요.</p>
+  {Object.entries(GROUPS).map(([g, list]) => (
+    <div class="chips" data-group={g}>
+      <button type="button" aria-pressed="true" data-cat="">{g}: 전체</button>
+      {list.filter((c) => count(c) > 0).map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c} {count(c)}</button>)}
+    </div>
+  ))}
+  <ul class="shoe-grid">
+    {shoes.map((s) => (
+      <li data-cats={s.cats.join('|')}>
+        <a href={encodeURI(s.path)}>
+          {s.cover ? <img src={s.cover} alt="" loading="lazy" decoding="async" /> : <div class="empty" />}
+          <span class="title">{s.title}</span>
+          <span class="meta">{s.date.slice(0, 10)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <script>
+    const sel: Record<string, string> = {};
+    document.querySelectorAll<HTMLButtonElement>('.chips button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const group = b.closest<HTMLElement>('.chips')!;
+        group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        sel[group.dataset.group!] = b.dataset.cat!;
+        document.querySelectorAll<HTMLElement>('.shoe-grid li').forEach((li) => {
+          const cats = li.dataset.cats!.split('|');
+          li.hidden = !Object.values(sel).every((c) => !c || cats.includes(c));
+        });
+      }),
+    );
+  </script>
+</Base>

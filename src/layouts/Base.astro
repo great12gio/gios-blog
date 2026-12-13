@@ -5,9 +5,10 @@ interface Props { title?: string; description?: string; image?: string; type?: s
 const { title, description = SITE.description, image, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const here = decodeURI(Astro.url.pathname);
 ---
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme={SITE.theme}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,13 +24,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/feed.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  {SITE.theme === 'life' && (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" />
+    </>
+  )}
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="/">{SITE.title}</a>
-    <nav><a href="/category/">카테고리</a><a href="/feed.xml">RSS</a></nav>
+    <div class="inner">
+      <a class="site-title" href="/">{SITE.theme === 'tech' ? <><span class="prompt">~/</span>{SITE.title}<span class="cursor">_</span></> : SITE.title}</a>
+      <p class="tagline">{SITE.description}</p>
+      <nav>
+        {SITE.nav.map((n) => <a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a href="/category/">전체</a>
+      </nav>
+    </div>
   </header>
   <main><slot /></main>
-  <footer class="site-footer">© {SITE.title}</footer>
+  <footer class="site-footer">
+    <div class="inner">© {SITE.title} · <a href="/feed.xml">RSS</a></div>
+  </footer>
 </body>
 </html>
