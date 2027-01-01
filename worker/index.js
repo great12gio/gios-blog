@@ -16,6 +16,12 @@ export default {
     }
     const out = new Response(res.body, res);
     if (res.ok && url.pathname.startsWith('/wp-content/')) out.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // 종료한 서비스(shoenews.gios.blog)로 가는 보관용 shoes 글의 메뉴 링크 제거
+    if ((res.headers.get('Content-Type') || '').startsWith('text/html')) {
+      return new HTMLRewriter()
+        .on('a[href^="https://shoenews.gios.blog"]', { element: (el) => { el.remove(); } })
+        .transform(out);
+    }
     return out;
   },
 };
